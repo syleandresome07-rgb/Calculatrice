@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Calculatrice simple et scientifique avec historique et thèmes sombre/clair">
+    <meta name="keywords" content="calculatrice, scientifique, historique, web app, math">
+    <meta name="author" content="SOME Tabazoun Sylvestre Leandre">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Calculatrice">
+    <meta property="og:description" content="Calculatrice simple et scientifique avec historique et thèmes sombre/clair">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/Calculatrice.png">
+    <meta property="og:image:alt" content="Calculatrice simple et scientifique">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculatrice">
+    <meta name="twitter:description" content="Calculatrice simple et scientifique avec historique et thèmes sombre/clair">
+    <meta name="twitter:image" content="./assets/Calculatrice.png">
+    <meta name="twitter:image:alt" content="Calculatrice simple et scientifique">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
+    <link rel="manifest" href="./site.webmanifest">
+</head>
+<body>
+    <main class="app-shell">
+        <div class="calculator" id="calculator" data-mode="simple" data-view="keypad">
+            <header class="calc-header">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="icon-circle-btn"
+                    title="Passer au thème clair"
+                    aria-label="Changer le thème"
+                    aria-pressed="true"
+                >
+                    <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.2"></circle>
+                        <line x1="12" y1="2.5" x2="12" y2="5"></line>
+                        <line x1="12" y1="19" x2="12" y2="21.5"></line>
+                        <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                        <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                        <line x1="2.5" y1="12" x2="5" y2="12"></line>
+                        <line x1="19" y1="12" x2="21.5" y2="12"></line>
+                        <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                        <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                    </svg>
+                    <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"></path>
+                    </svg>
+                </button>
+
+                <div class="header-actions-pill">
+                    <button
+                        type="button"
+                        id="history-toggle"
+                        class="pill-icon-btn"
+                        title="Historique"
+                        aria-label="Afficher l'historique"
+                        aria-expanded="false"
+                        aria-controls="history-panel"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.2"></circle>
+                            <polyline points="12 6.8 12 12 15.6 14.4"></polyline>
+                        </svg>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="options-toggle"
+                        class="pill-icon-btn"
+                        title="Plus d'options"
+                        aria-label="Plus d'options"
+                        aria-expanded="false"
+                        aria-controls="options-menu"
+                    >
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <circle cx="12" cy="5.5" r="1.75"></circle>
+                            <circle cx="12" cy="12" r="1.75"></circle>
+                            <circle cx="12" cy="18.5" r="1.75"></circle>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="options-menu" class="options-menu" role="menu" aria-label="Convertisseurs" hidden>
+                    <button type="button" class="options-menu-item" role="menuitem" data-converter="currency">
+                        <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"></path>
+                            <polyline points="4 4 4 8 8 8"></polyline>
+                            <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"></path>
+                            <polyline points="20 20 20 16 16 16"></polyline>
+                            <path d="M12 7.5v9"></path>
+                            <path d="M14.2 9.4c0-1-1-1.6-2.2-1.6s-2.2.6-2.2 1.6 1 1.4 2.2 1.7 2.2.7 2.2 1.8-1 1.7-2.2 1.7-2.2-.7-2.2-1.7"></path>
+                        </svg>
+                        <span>Convertisseur de devises en ligne</span>
+                    </button>
+
+                    <button type="button" class="options-menu-item" role="menuitem" data-converter="units">
+                        <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16.24 3.56a1.5 1.5 0 0 1 2.12 0l2.08 2.08a1.5 1.5 0 0 1 0 2.12L7.76 20.44a1.5 1.5 0 0 1-2.12 0l-2.08-2.08a1.5 1.5 0 0 1 0-2.12Z"></path>
+                            <line x1="13" y1="6.8" x2="15" y2="8.8"></line>
+                            <line x1="10.2" y1="9.6" x2="12.2" y2="11.6"></line>
+                            <line x1="7.4" y1="12.4" x2="9.4" y2="14.4"></line>
+                        </svg>
+                        <span>Convertisseur d'unités</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="screen" aria-label="Écran de calcul">
+                <div class="screen-top">
+                    <span id="angle-indicator" class="angle-indicator" aria-live="polite">DEG</span>
+                </div>
+                <div class="display-wrapper">
+                    <input
+                        type="text"
+                        id="display"
+                        inputmode="none"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        aria-label="Expression de calcul"
+                    >
+                    <div id="live-preview" class="live-preview" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section class="workspace">
+                <section id="history-panel" class="history-panel" aria-label="Historique des calculs" hidden>
+                    <div class="history-scroll">
+                        <ul id="history-list" class="history-list"></ul>
+                    </div>
+                    <div class="history-footer">
+                        <button
+                            type="button"
+                            id="history-back"
+                            class="history-action-btn"
+                            title="Revenir au clavier"
+                            aria-label="Revenir au clavier"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="11.5 5.5 5 12 11.5 18.5"></polyline>
+                            </svg>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clear-history"
+                            class="history-action-btn history-delete-btn"
+                            title="Effacer l'historique"
+                            aria-label="Effacer l'historique"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 6.5h16"></path>
+                                <path d="M9.5 6.5V4.8a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3v1.7"></path>
+                                <path d="M6.5 6.5l.8 12.2a1.8 1.8 0 0 0 1.8 1.7h5.8a1.8 1.8 0 0 0 1.8-1.7l.8-12.2"></path>
+                                <line x1="10" y1="10.5" x2="10" y2="16.5"></line>
+                                <line x1="14" y1="10.5" x2="14" y2="16.5"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+
+                <div id="keypad" class="keypad">
+                    <div class="scientific-pad" id="scientific-pad" aria-label="Fonctions scientifiques">
+                        <button type="button" class="btn sci-btn" id="inv-btn" data-action="inv" aria-pressed="false">INV</button>
+                        <button type="button" class="btn sci-btn" id="angle-btn" data-action="angle">DEG</button>
+                        <button type="button" class="btn sci-btn" data-insert="!">x!</button>
+                        <button type="button" class="btn sci-btn" data-insert="(">(</button>
+                        <button type="button" class="btn sci-btn" data-insert=")">)</button>
+
+                        <button type="button" class="btn sci-btn" id="sin-btn" data-fn="sin">sin</button>
+                        <button type="button" class="btn sci-btn" id="cos-btn" data-fn="cos">cos</button>
+                        <button type="button" class="btn sci-btn" id="tan-btn" data-fn="tan">tan</button>
+                        <button type="button" class="btn sci-btn" id="log-btn" data-fn="log">log</button>
+                        <button type="button" class="btn sci-btn" id="ln-btn" data-fn="ln">ln</button>
+
+                        <button type="button" class="btn sci-btn" data-insert="²">x²</button>
+                        <button type="button" class="btn sci-btn" data-insert="^">xʸ</button>
+                        <button type="button" class="btn sci-btn" data-insert="π">π</button>
+                        <button type="button" class="btn sci-btn" data-insert="e">e</button>
+                        <button type="button" class="btn sci-btn" data-fn="sqrt">√</button>
+                    </div>
+
+                    <div class="main-pad" aria-label="Clavier numérique">
+                        <button type="button" class="btn op-btn text-op-btn" data-action="clear">AC</button>
+                        <button type="button" class="btn op-btn" data-insert="%" aria-label="Pourcentage">%</button>
+                        <button type="button" class="btn op-btn" data-action="backspace" aria-label="Effacer le dernier caractère">
+                            <svg class="btn-svg" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9.6 5.5H23a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9.6a2 2 0 0 1-1.5-.7L3 12l5.1-5.8a2 2 0 0 1 1.5-.7Z"></path>
+                                <line x1="13.5" y1="9.5" x2="18.5" y2="14.5"></line>
+                                <line x1="18.5" y1="9.5" x2="13.5" y2="14.5"></line>
+                            </svg>
+                        </button>
+                        <button type="button" class="btn op-btn symbol-op-btn" data-insert="÷" aria-label="Diviser">÷</button>
+
+                        <button type="button" class="btn num-btn" data-insert="7">7</button>
+                        <button type="button" class="btn num-btn" data-insert="8">8</button>
+                        <button type="button" class="btn num-btn" data-insert="9">9</button>
+                        <button type="button" class="btn op-btn symbol-op-btn" data-insert="×" aria-label="Multiplier">×</button>
+
+                        <button type="button" class="btn num-btn" data-insert="4">4</button>
+                        <button type="button" class="btn num-btn" data-insert="5">5</button>
+                        <button type="button" class="btn num-btn" data-insert="6">6</button>
+                        <button type="button" class="btn op-btn symbol-op-btn" data-insert="−" aria-label="Soustraire">−</button>
+
+                        <button type="button" class="btn num-btn" data-insert="1">1</button>
+                        <button type="button" class="btn num-btn" data-insert="2">2</button>
+                        <button type="button" class="btn num-btn" data-insert="3">3</button>
+                        <button type="button" class="btn op-btn symbol-op-btn" data-insert="+" aria-label="Additionner">+</button>
+
+                        <button type="button" class="btn num-btn mode-toggle-btn" id="mode-toggle" data-action="toggle-mode" title="Passer en mode scientifique" aria-label="Passer en mode scientifique">ƒx</button>
+                        <button type="button" class="btn num-btn" data-insert="0">0</button>
+                        <button type="button" class="btn num-btn comma-btn" data-insert="," aria-label="Virgule">,</button>
+                        <button type="button" class="btn equal-btn" data-action="equals" aria-label="Égal">=</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
